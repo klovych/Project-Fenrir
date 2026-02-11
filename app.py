@@ -7,7 +7,7 @@ import streamlit as st
 import pydeck as pdk
 import pandas as pd
 from datetime import datetime
-from typing import dict, any, list
+from typing import Dict, Any
 import time
 import threading
 import queue
@@ -142,7 +142,7 @@ def ml_processor(monitoring_event, packet_queue, detector, database):
     
     logger.info("ML processor thread stopped")
 
-def get_threat_data_for_map() -> List[Dict[str, Any]]:
+def get_threat_data_for_map() -> list:
     # get map data
     threats = db.get_recent_threats(limit=50)
     

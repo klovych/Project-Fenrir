@@ -1,7 +1,4 @@
-"""
-GhostPort - Honeypot Module
-Monitors ports 22 (SSH) and 80 (HTTP) for unauthorized access attempts.
-"""
+# honeypot module
 
 import socket
 import threading
@@ -11,18 +8,10 @@ from loguru import logger
 
 
 class GhostPort:
-    """
-    Honeypot that listens on specified ports and reports connections as critical threats.
-    """
+    # honeypot class
     
     def __init__(self, threat_callback: Callable[[str, int], None], ports: list = [22, 80]):
-        """
-        Initialize GhostPort honeypot.
-        
-        Args:
-            threat_callback: Function to call when connection detected (ip, port)
-            ports: List of ports to monitor
-        """
+        # setup honeypot
         self.threat_callback = threat_callback
         self.ports = ports
         self.sockets: List[socket.socket] = []
@@ -31,13 +20,7 @@ class GhostPort:
         self._lock = threading.Lock()
     
     def _handle_connection(self, sock: socket.socket, port: int) -> None:
-        """
-        Handle incoming connection on honeypot port.
-        
-        Args:
-            sock: Socket object
-            port: Port number
-        """
+    # handle connection
         try:
             while self.is_running:
                 try:

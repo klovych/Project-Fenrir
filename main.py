@@ -1,7 +1,4 @@
-"""
-Project Fenrir - Main Entry Point
-Orchestrates network monitoring, threat detection, and honeypot systems.
-"""
+# main entry point
 
 import queue
 import threading
@@ -12,14 +9,14 @@ from loguru import logger
 import sys
 import os
 
-# Import core modules
+# core modules
 from core.sniffer import NetworkEye
 from core.ml_logic import ThreatDetector
 from core.honeypot import GhostPort
 from core.database import ThreatDatabase
 from core.geoip import GeoIPResolver
 
-# Configure logging
+# setup logging
 logger.add(
     "logs/system.log",
     rotation="10 MB",
@@ -32,13 +29,10 @@ logger.add(
 os.makedirs("logs", exist_ok=True)
 
 class FenrirSystem:
-    """
-    Main system orchestrator for Project Fenrir.
-    Manages sniffer, ML detector, honeypot, and database.
-    """
+    # main system class
     
     def __init__(self):
-        """Initialize Fenrir system components."""
+        # setup system
         self.packet_queue = queue.Queue(maxsize=10000)
         self.threat_queue = queue.Queue(maxsize=1000)
         

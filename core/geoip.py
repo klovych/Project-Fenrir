@@ -1,6 +1,4 @@
-"""
-GeoIP Module - IP to Geographic Coordinates Converter
-"""
+# geoip resolver
 
 import geoip2.database
 import geoip2.errors
@@ -9,18 +7,10 @@ from loguru import logger
 
 
 class GeoIPResolver:
-    """
-    Resolves IP addresses to geographic coordinates.
-    Falls back to default coordinates if resolution fails.
-    """
+    # geoip class
     
     def __init__(self, db_path: Optional[str] = None):
-        """
-        Initialize GeoIP resolver.
-        
-        Args:
-            db_path: Path to GeoLite2 database (optional)
-        """
+        # setup geoip
         self.db_path = db_path
         self.reader: Optional[geoip2.database.Reader] = None
         
@@ -32,15 +22,7 @@ class GeoIPResolver:
                 logger.warning(f"Could not load GeoIP database: {e}")
     
     def resolve(self, ip_address: str) -> Tuple[float, float]:
-        """
-        Resolve IP address to coordinates.
-        
-        Args:
-            ip_address: IP address to resolve
-            
-        Returns:
-            Tuple of (latitude, longitude) or (0.0, 0.0) if failed
-        """
+    # resolve ip
         if not self.reader:
             # Fallback: Use simple hash-based approximation
             return self._fallback_resolve(ip_address)

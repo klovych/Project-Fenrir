@@ -1,7 +1,4 @@
-"""
-NetworkEye - Network Traffic Sniffer Module
-Captures network packets and extracts features for threat analysis.
-"""
+# network packet sniffer
 
 import queue
 import threading
@@ -11,19 +8,10 @@ from loguru import logger
 
 
 class NetworkEye:
-    """
-    Advanced network packet sniffer using Scapy's AsyncSniffer.
-    Extracts features: SRC/DST IP, ports, packet size, TCP flags, entropy.
-    """
+    # packet sniffer class
     
     def __init__(self, packet_queue: queue.Queue, interface: Optional[str] = None):
-        """
-        Initialize NetworkEye sniffer.
-        
-        Args:
-            packet_queue: Thread-safe queue for packet data
-            interface: Network interface to sniff (None = all interfaces)
-        """
+        # setup sniffer
         self.packet_queue = packet_queue
         self.interface = interface
         self.sniffer: Optional[AsyncSniffer] = None
@@ -31,15 +19,7 @@ class NetworkEye:
         self._lock = threading.Lock()
         
     def _calculate_entropy(self, data: bytes) -> float:
-        """
-        Calculate Shannon entropy of data.
-        
-        Args:
-            data: Bytes to analyze
-            
-        Returns:
-            Entropy value (0.0 to 8.0)
-        """
+    # calculate entropy
         if not data or len(data) == 0:
             return 0.0
         

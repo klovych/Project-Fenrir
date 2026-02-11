@@ -1,6 +1,4 @@
-"""
-Database Module - SQLite Storage for Threat Incidents
-"""
+# database for threats
 
 import sqlite3
 import threading
@@ -10,17 +8,10 @@ from loguru import logger
 
 
 class ThreatDatabase:
-    """
-    Thread-safe SQLite database for storing threat incidents.
-    """
+    # threat database class
     
     def __init__(self, db_path: str = "data/threats.db"):
-        """
-        Initialize threat database.
-        
-        Args:
-            db_path: Path to SQLite database file
-        """
+        # setup database
         self.db_path = db_path
         self._lock = threading.Lock()
         
@@ -34,7 +25,7 @@ class ThreatDatabase:
         self._init_db()
     
     def _init_db(self) -> None:
-        """Initialize database schema."""
+        # create schema
         try:
             conn = sqlite3.connect(self.db_path)
             cursor = conn.cursor()

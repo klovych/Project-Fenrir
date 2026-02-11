@@ -1,7 +1,4 @@
-"""
-ThreatDetector - Machine Learning Threat Detection Module
-Uses Isolation Forest for anomaly detection in network traffic.
-"""
+# ml threat detector
 
 import pickle
 import os
@@ -14,19 +11,10 @@ from loguru import logger
 
 
 class ThreatDetector:
-    """
-    ML-based threat detector using Isolation Forest.
-    Trains on first 1000 packets if no model exists (baseline).
-    """
+    # threat detector class
     
     def __init__(self, model_path: str = "models/threat_model.pkl", baseline_size: int = 1000):
-        """
-        Initialize ThreatDetector.
-        
-        Args:
-            model_path: Path to save/load model
-            baseline_size: Number of packets for baseline training
-        """
+        # setup detector
         self.model_path = model_path
         self.baseline_size = baseline_size
         self.model: Optional[IsolationForest] = None
@@ -43,7 +31,7 @@ class ThreatDetector:
         self._load_model()
     
     def _load_model(self) -> None:
-        """Load pre-trained model and scaler if they exist."""
+    # load model
         try:
             if os.path.exists(self.model_path):
                 with open(self.model_path, 'rb') as f:
