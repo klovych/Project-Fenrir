@@ -7,19 +7,19 @@ import streamlit as st
 import pydeck as pdk
 import pandas as pd
 from datetime import datetime
-from typing import Dict, Any, List
+from typing import dict, any, list
 import time
 import threading
 import queue
 
-# Import the main components
+# main components
 from core.database import ThreatDatabase
 from core.geoip import GeoIPResolver
 from core.sniffer import NetworkEye
 from core.ml_logic import ThreatDetector
 from core.honeypot import GhostPort
 
-# Page configuration
+# page setup
 st.set_page_config(
     page_title="Project Fenrir - Threat Monitor",
     page_icon="🛡️",
@@ -27,7 +27,7 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Dark theme styling
+# dark theme
 st.markdown("""
     <style>
     .main {
@@ -61,7 +61,7 @@ st.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
-# Initialize session state
+# session state
 if 'system_running' not in st.session_state:
     st.session_state.system_running = False
 if 'threat_score' not in st.session_state:
@@ -81,7 +81,7 @@ if 'detector' not in st.session_state:
 if 'honeypot' not in st.session_state:
     st.session_state.honeypot = None
 
-# Initialize components with error handling
+# init components
 try:
     db = ThreatDatabase()
     geoip = GeoIPResolver()  # Can be initialized with GeoLite2 database path
@@ -92,7 +92,7 @@ except Exception as e:
     st.stop()
 
 def honeypot_callback(ip: str, port: int) -> None:
-    """Callback for honeypot connections."""
+    # callback for honeypot
     threat_data = {
         'timestamp': datetime.now().timestamp(),
         'src_ip': ip,
@@ -107,7 +107,7 @@ def honeypot_callback(ip: str, port: int) -> None:
     db.add_threat(threat_data)
 
 def ml_processor(monitoring_event, packet_queue, detector, database):
-    """Background thread for ML processing."""
+    # ml background thread
     from loguru import logger
     logger.info("ML processor thread started")
     
@@ -143,7 +143,7 @@ def ml_processor(monitoring_event, packet_queue, detector, database):
     logger.info("ML processor thread stopped")
 
 def get_threat_data_for_map() -> List[Dict[str, Any]]:
-    """Get threat data formatted for map visualization."""
+    # get map data
     threats = db.get_recent_threats(limit=50)
     
     map_data = []

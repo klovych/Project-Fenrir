@@ -27,7 +27,7 @@ class Config:
         self._load_config()
     
     def _load_config(self) -> None:
-        """Load configuration from YAML file."""
+        # load config
         try:
             if os.path.exists(self.config_path):
                 with open(self.config_path, 'r', encoding='utf-8') as file:
@@ -42,7 +42,7 @@ class Config:
             self._config = self._get_default_config()
     
     def _save_config(self) -> None:
-        """Save current configuration to YAML file."""
+        # save config
         try:
             with open(self.config_path, 'w', encoding='utf-8') as file:
                 yaml.dump(self._config, file, default_flow_style=False, indent=2)
@@ -51,7 +51,7 @@ class Config:
             logger.error(f"Error saving config: {e}")
     
     def _get_default_config(self) -> Dict[str, Any]:
-        """Get default configuration values."""
+        # default settings
         return {
             'database': {
                 'path': 'data/threats.db',
