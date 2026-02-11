@@ -1,0 +1,90 @@
+# 🛡️ Project Fenrir Configuration File
+# Network Threat Monitoring System Settings
+
+# Database Configuration
+database:
+  path: "data/threats.db"
+  backup_enabled: true
+  backup_interval_hours: 24
+
+# Network Sniffer Configuration
+sniffer:
+  interface: null  # null = auto-detect, or specify like "eth0", "wlan0"
+  promiscuous: true
+  timeout: 1.0
+  max_packet_size: 65535
+
+# Honeypot Configuration
+honeypot:
+  enabled: true
+  ports: [22, 80, 443, 3389]  # SSH, HTTP, HTTPS, RDP
+  bind_address: "0.0.0.0"
+  timeout: 5.0
+  max_connections: 100
+
+# Machine Learning Configuration
+ml:
+  baseline_size: 1000
+  contamination: 0.1
+  random_state: 42
+  model_save_path: "models/threat_detector.pkl"
+  retrain_interval_hours: 24
+  feature_scaling: true
+
+# GeoIP Configuration
+geoip:
+  database_path: "GeoLite2-City.mmdb"  # Download from MaxMind
+  fallback_location: [0.0, 0.0]  # [latitude, longitude]
+  cache_size: 10000
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  file_path: "logs/system.log"
+  max_size_mb: 10
+  backup_count: 7
+  rotation: "time"
+  format: "{time:YYYY-MM-DD HH:mm:ss} | {level} | {name}:{function}:{line} - {message}"
+
+# Streamlit Dashboard Configuration
+dashboard:
+  title: "🛡️ Project Fenrir - Network Threat Monitor"
+  page_icon: "🛡️"
+  layout: "wide"
+  initial_sidebar_state: "expanded"
+  auto_refresh_seconds: 3
+  max_threats_display: 50
+  recent_incidents_limit: 10
+
+# Performance Configuration
+performance:
+  packet_queue_size: 10000
+  processing_threads: 2
+  batch_size: 100
+  gc_interval_seconds: 300
+
+# Security Configuration
+security:
+  require_admin: true
+  allowed_ips: []  # Empty = allow all
+  rate_limit_enabled: true
+  max_requests_per_minute: 60
+
+# Alert Configuration
+alerts:
+  enabled: true
+  critical_threshold: 80.0
+  webhook_url: ""  # Optional: Slack/Discord webhook
+  email_enabled: false
+  email_smtp_server: ""
+  email_port: 587
+  email_username: ""
+  email_password: ""
+  email_recipients: []
+
+# Development Configuration
+development:
+  debug_mode: false
+  mock_network: false  # For testing without real network
+  save_packets: false
+  packet_dump_path: "data/packet_dump.pcap"
